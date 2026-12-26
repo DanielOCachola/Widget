@@ -1,59 +1,165 @@
-<!DOCTYPE html><html lang="pt-BR">
+<!DOCTYPE html>
+<html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <title>Propaganda ILETROCAR</title>
 <style>
-body{
-  margin:0;
-  font-family:Arial, Helvetica, sans-serif;
-  background:linear-gradient(#0a1a2f,#1f4d8b);
-  color:white;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  height:100vh;
-  overflow:hidden;
-  text-align:center;
-}.slide{ position:absolute; width:90%; max-width:900px; opacity:0; transition:opacity 1s; }
+  * { box-sizing: border-box; }
+  body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:radial-gradient(ellipse at center, #123a6e 0%, #0a1a2f 70%, #050d1a 100%);
+    color:white;
+    height:100vh;
+    overflow:hidden;
+    text-align:center;
+  }
+  /* faixa amarela no topo e no rodapé, nas cores da logo */
+  body::before, body::after{
+    content:"";
+    position:fixed;
+    left:0; right:0;
+    height:1.2vh;
+    background:#ffd400;
+    z-index:10;
+  }
+  body::before{ top:0; }
+  body::after{ bottom:0; }
 
-.slide.active{ opacity:1; }
+  .slide{
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:4vh 6vw;
+    opacity:0;
+    transition:opacity 1s;
+    pointer-events:none;
+  }
+  .slide.active{ opacity:1; }
 
-.title{ font-size:60px; font-weight:bold; margin-bottom:20px; }
+  .logo{
+    width:min(52vw, 900px);
+    margin-bottom:3vh;
+  }
+  .desde{
+    font-size:2.6vw;
+    letter-spacing:.35em;
+    color:#ffd400;
+    font-weight:bold;
+    margin-bottom:4vh;
+    text-transform:uppercase;
+  }
+  .title{
+    font-size:5.2vw;
+    font-weight:bold;
+    line-height:1.1;
+    margin-bottom:2.5vh;
+    text-transform:uppercase;
+  }
+  .text{
+    font-size:3vw;
+    margin:.8vh 0;
+    color:#dbe7f5;
+  }
+  .destaque{ color:#ffd400; font-weight:bold; }
 
-.text{ font-size:34px; margin:10px 0; }
-
-.footer{ margin-top:25px; font-size:28px; color:#00ffcc; }
-
+  /* rodapé fixo com WhatsApp + QR code, visível em todos os slides */
+  .rodape{
+    position:fixed;
+    left:0; right:0; bottom:3.5vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:2vw;
+    z-index:5;
+  }
+  .whats{
+    font-size:3.4vw;
+    font-weight:bold;
+    color:#00ffcc;
+  }
+  .qr-box{
+    background:white;
+    padding:.6vw;
+    border-radius:1vw;
+    line-height:0;
+  }
+  .qr-box img, .qr-box canvas{
+    width:9vw;
+    height:9vw;
+    max-width:150px;
+    max-height:150px;
+  }
+  .qr-legenda{
+    font-size:1.6vw;
+    color:#dbe7f5;
+    max-width:14vw;
+    text-align:left;
+    line-height:1.3;
+  }
 </style>
 </head>
-<body><div class="slide active">
-  <div class="title">ILETROCAR SERVIÇOS AUTOMOTIVOS</div>
-  <div class="text">Diagnóstico com Scanner Profissional</div>
+<body>
+
+<div class="slide active">
+  <img class="logo" src="logo.png" alt="Iletrocar Serviços Automotivos">
+  <div class="desde">Desde 1973</div>
+  <div class="text">Diagnóstico com <span class="destaque">Scanner Profissional</span></div>
   <div class="text">Injeção Eletrônica • Motor • Câmbio</div>
-  <div class="footer">WhatsApp (19) 3641-1194</div>
-</div><div class="slide">
-  <div class="title">LUZ DA INJEÇÃO ACENDEU?</div>
-  <div class="text">Scanner detecta o defeito real</div>
+</div>
+
+<div class="slide">
+  <div class="title">Luz da injeção acendeu?</div>
+  <div class="text">Scanner detecta o <span class="destaque">defeito real</span></div>
   <div class="text">Evite trocar peças sem necessidade</div>
-  <div class="footer">WhatsApp (19) 3641-1194</div>
-</div><div class="slide">
-  <div class="title">REVISÃO PREVENTIVA</div>
+</div>
+
+<div class="slide">
+  <div class="title">Revisão Preventiva</div>
   <div class="text">Freios • Suspensão • Óleo</div>
-  <div class="text">A preventiva é mais barato do que a corretiva</div>
-  <div class="footer">WhatsApp (19) 3641-1194</div>
-</div><script>
-const slides = document.querySelectorAll('.slide');
-let i = 0;
+  <div class="text">A preventiva é mais <span class="destaque">barata</span> do que a corretiva</div>
+</div>
 
-/* ===== CONFIGURAÇÕES ===== */
-const TEMPO_SLIDE = 8000; // tempo de cada propaganda
-/* ========================= */
+<div class="slide">
+  <img class="logo" src="logo.png" alt="Iletrocar Serviços Automotivos">
+  <div class="desde">Desde 1973</div>
+  <div class="text">Rua Padre José Valeriano, 129 — Centro</div>
+  <div class="text">Vargem Grande do Sul/SP</div>
+  <div class="text">Seg a Sex • 8h–11h30 e 13h–17h54</div>
+</div>
 
-setInterval(()=>{
-  slides[i].classList.remove('active');
-  i++;
-  if(i>=slides.length) i=0;
-  slides[i].classList.add('active');
-}, TEMPO_SLIDE);
-</script></body>
+<div class="rodape">
+  <div class="whats">WhatsApp (19) 3641-1194</div>
+  <div class="qr-box"><div id="qrcode"></div></div>
+  <div class="qr-legenda">Aponte a câmera e agende seu serviço</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+  // QR code do WhatsApp da oficina
+  new QRCode(document.getElementById("qrcode"), {
+    text: "https://wa.me/551936411194",
+    width: 300,
+    height: 300,
+    correctLevel: QRCode.CorrectLevel.M
+  });
+
+  const slides = document.querySelectorAll('.slide');
+  let i = 0;
+
+  /* ===== CONFIGURAÇÕES ===== */
+  const TEMPO_SLIDE = 8000; // tempo de cada propaganda
+  /* ========================= */
+
+  setInterval(()=>{
+    slides[i].classList.remove('active');
+    i++;
+    if(i>=slides.length) i=0;
+    slides[i].classList.add('active');
+  }, TEMPO_SLIDE);
+</script>
+</body>
 </html>
